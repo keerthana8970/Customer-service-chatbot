@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>HelpDock — Interactive Customer Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f9;--surf:#fff;--ink:#12212b;--mute:#5a6b77;--line:#dce4ea;--pri:#0b6e6e;--pri2:#0a5d5d;--pri-ink:#fff;--acc:#ffb81c;--ok:#1b7f4b;--bad:#b3261e;--tint:#e7f3f2;--shadow:0 10px 30px rgba(18,33,43,.08)}
+[data-theme="dark"]{--bg:#0a1217;--surf:#16232b;--ink:#e8eff3;--mute:#9bacb7;--line:#2a3b46;--pri:#3cc2bd;--pri2:#2ea9a5;--pri-ink:#06201f;--acc:#ffc94d;--ok:#52d38a;--bad:#ff8a80;--tint:#173a3b;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,Segoe UI,sans-serif;transition:background .25s,color .25s}
+a{color:var(--pri)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.site{position:sticky;top:0;z-index:80;background:color-mix(in srgb,var(--surf) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.logo span{width:36px;height:36px;border-radius:11px;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-size:18px}
+.nav-links{display:flex;gap:6px;margin-left:auto}
+.nav-links a{color:var(--mute);text-decoration:none;font-weight:600;padding:9px 13px;border-radius:10px;transition:.2s}
+.nav-links a:hover{color:var(--pri);background:var(--tint)}
+.icon-btn{background:var(--surf);border:1px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:12px;font-size:18px;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:var(--pri);transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--pri);color:var(--pri-ink);border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--pri2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--pri);color:var(--pri)}
+.btn.small{padding:8px 12px;font-size:14px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b6e6e,#0a5d5d 55%,#123f4a);color:#fff;padding:84px 0 96px}
+.hero::after{content:"";position:absolute;right:-140px;top:-120px;width:460px;height:460px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.03;letter-spacing:-.03em;margin:18px 0}
+.hero p{font-size:19px;max-width:560px;color:rgba(255,255,255,.84);margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{background:#fff;color:#0b3f3f}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hero-card{background:var(--surf);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.22);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.status-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.status-row:last-child{border:0}
+.badge{padding:4px 11px;border-radius:99px;font-size:12.5px;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.b-ok{color:var(--ok);border-color:var(--ok)}
+.b-info{color:var(--pri);border-color:var(--pri)}
+.b-warn{color:var(--bad);border-color:var(--bad)}
+section{padding:76px 0}
+.section-head{max-width:720px;margin:0 auto 40px;text-align:center}
+.section-head h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.02em;margin:10px 0 12px}
+.section-head p{color:var(--mute);font-size:18px;margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--pri)}
+.card h3{margin:0 0 8px;font-size:20px}
+.card p{color:var(--mute);margin:0}
+.icon{width:48px;height:48px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:23px;margin-bottom:16px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.panel-body{padding:24px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.orders{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.order-card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);transition:.25s;cursor:pointer}
+.order-card:hover{transform:translateY(-5px);border-color:var(--pri)}
+.order-card h4{margin:0 0 4px}
+.muted{color:var(--mute)}
+.track{display:flex;margin:18px 0 8px}
+.track div{flex:1;text-align:center;font-size:12px;color:var(--mute);position:relative}
+.track div::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--line);margin:0 auto 6px;position:relative;z-index:1;transition:.3s}
+.track div::after{content:"";position:absolute;top:7px;left:-50%;width:100%;height:2px;background:var(--line)}
+.track div:first-child::after{display:none}
+.track div.on{color:var(--ink);font-weight:700}
+.track div.on::before,.track div.on::after{background:var(--pri)}
+.chat{display:grid;grid-template-columns:300px 1fr;min-height:540px}
+.chat-side{background:color-mix(in srgb,var(--surf) 75%,var(--bg));border-right:1px solid var(--line);padding:22px}
+.chat-main{display:flex;flex-direction:column}
+.thread{flex:1;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:12px;max-height:430px}
+.msg{max-width:76%;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--surf) 70%,var(--bg));border:1px solid var(--line);white-space:pre-wrap;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg small{display:block;color:var(--mute);font-size:12px;margin-bottom:3px}
+.msg.me{align-self:flex-end;background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.msg.me small{color:inherit;opacity:.75}
+.msg.sys{align-self:center;background:none;border:0;color:var(--mute);font-size:13px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:0 20px 12px}
+.quick button{flex:none;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px;transition:.2s}
+.quick button:hover{border-color:var(--pri);color:var(--pri)}
+.compose{display:flex;gap:10px;padding:16px 20px;border-top:1px solid var(--line)}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);font:inherit;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--acc);outline-offset:2px;border-color:var(--pri)}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.faq{max-width:840px;margin:0 auto}
+details{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px;box-shadow:var(--shadow);transition:.2s}
+details:hover{border-color:var(--pri)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:34px;letter-spacing:-.02em}
+.stat span{color:var(--mute)}
+.cta{background:#0b3f3f;color:#fff;border-radius:26px;padding:56px 40px;text-align:center}
+.cta h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 12px}
+.cta p{color:rgba(255,255,255,.78);max-width:620px;margin:0 auto 26px}
+.cta .btn{background:var(--acc);color:#241a00}
+footer.site{background:#0a1217;color:#aebbc4;padding:52px 0 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;margin:0 0 14px}
+footer a{color:#aebbc4;text-decoration:none;display:block;margin-bottom:9px}
+footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(4,12,16,.65);display:none;place-items:center;z-index:100;padding:20px}
+.modal.open{display:grid}
+.modal-card{background:var(--surf);color:var(--ink);border-radius:20px;max-width:560px;width:100%;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:pop .25s ease}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:120}
+#toast.show{opacity:1}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+.reveal.visible{opacity:1;transform:none}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media(max-width:900px){.hero-grid,.grid3,.orders,.stats,.chat,.footer-grid{grid-template-columns:1fr}.nav-links{display:none}.chat-side{border-right:0;border-bottom:1px solid var(--line)}}
+.av{width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:inline-grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.av.big{width:56px;height:56px;font-size:24px}
+.btn.ghost .av{margin-right:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font:inherit;font-weight:700;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--pri)}
+.tabs button.on{color:var(--pri);border-color:var(--pri)}
+.err{color:var(--bad);font-size:14px;margin:10px 0 0;min-height:1.2em}
+.modal-card{max-height:90vh;overflow:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.danger{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn.bad:hover{background:var(--bad);color:var(--surf)}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.acct-label{display:none}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#home"><span>◆</span> HelpDock</a>
+    <nav class="nav-links">
+      <a href="#features">Features</a><a href="#orders">Orders</a><a href="#support">Support</a><a href="#chat">Live chat</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode">🌙</button>
+    <button class="btn ghost" id="acctBtn" aria-haspopup="dialog"></button>
+    <a class="btn" href="#support">Get help</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Customer service platform</span>
+      <h1>Support your customers, beautifully.</h1>
+      <p>Track orders, raise tickets, chat with support, and find answers instantly—all in one interactive customer-service website.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#orders">Track an order</a>
+        <a class="btn ghost" href="#chat">Start live chat</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Live support overview</h3>
+      <p class="muted">Updated automatically</p>
+      <div class="status-row"><div><b>Orders tracked</b></div><b id="heroOrders">0</b></div>
+      <div class="status-row"><div><b>Open tickets</b></div><b id="heroTickets">0</b></div>
+      <div class="status-row"><div><b>Support agents</b></div><b>3 online</b></div>
+      <div class="status-row"><div><b>Average response</b></div><b>Under 24h</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow" style="background:var(--tint);color:var(--pri)">Why HelpDock</span><h2>Everything customers need in one place</h2><p>Interactive tools that reduce waiting and make support effortless.</p></div>
+    <div class="grid3">
+      <div class="card reveal"><div class="icon">📦</div><h3>Order tracking</h3><p>View live progress, search orders, and manage delivery or returns.</p></div>
+      <div class="card reveal"><div class="icon">🎫</div><h3>Smart tickets</h3><p>Create requests, follow their status, and receive instant updates.</p></div>
+      <div class="card reveal"><div class="icon">💬</div><h3>Live chat</h3><p>Use quick replies, get instant answers, and request a human agent.</p></div>
+      <div class="card reveal"><div class="icon">🔁</div><h3>Returns & refunds</h3><p>Start returns for delivered orders and follow refund progress.</p></div>
+      <div class="card reveal"><div class="icon">🔍</div><h3>Searchable help</h3><p>Filter FAQs instantly by keyword to find the answer you need.</p></div>
+      <div class="card reveal"><div class="icon">🌗</div><h3>Light & dark mode</h3><p>Switch themes with one click for a comfortable viewing experience.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="orders" style="background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow" style="background:var(--tint);color:var(--pri)">Order tracking</span><h2>Check an order in seconds</h2><p>Click any order to view details, cancel it, or request a return.</p></div>
+    <div class="toolbar"><input id="orderSearch" placeholder="Search by order ID or product…"><select id="orderFilter"><option value="all">All orders</option><option value="active">Active</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+    <div class="orders" id="orderCards"></div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow" style="background:var(--tint);color:var(--pri)">Support tickets</span><h2>Raise an issue, follow the resolution</h2><p>Create a ticket and watch its status update in real time.</p></div>
+    <div class="panel reveal">
+      <div class="panel-head"><h3 style="margin:0">New support ticket</h3><span class="badge b-info">Average reply: under 24 hours</span></div>
+      <div class="panel-body">
+        <form id="ticketForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div><label for="tSubject">Subject</label><input id="tSubject" required placeholder="e.g. Damaged item received"></div>
+            <div><label for="tOrder">Related order</label><select id="tOrder"></select></div>
+          </div>
+          <label for="tMessage">Describe the issue</label>
+          <textarea id="tMessage" rows="4" required placeholder="Tell us what happened and include any helpful details."></textarea>
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" type="submit">Submit ticket</button><button class="btn ghost" type="reset">Clear form</button></div>
+        </form>
+        <div id="ticketList" style="margin-top:28px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chat">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow" style="background:var(--tint);color:var(--pri)">Live chat</span><h2>Chat with HelpDock support</h2><p>Ask a question, use a quick reply, or request a human agent.</p></div>
+    <div class="panel chat reveal">
+      <aside class="chat-side">
+        <h3 style="margin:0 0 6px">Support</h3><p class="muted" style="margin:0 0 18px">Online now</p>
+        <div class="status-row"><div><b>Maya</b><br><span class="muted">Support specialist</span></div><span class="badge b-ok">Available</span></div>
+        <div class="status-row"><div><b>Rahul</b><br><span class="muted">Orders & returns</span></div><span class="badge b-info">Busy</span></div>
+        <div class="status-row"><div><b>Sofia</b><br><span class="muted">Billing</span></div><span class="badge b-ok">Available</span></div>
+      </aside>
+      <div class="chat-main">
+        <div class="thread" id="thread"></div>
+        <div class="quick">
+          <button onclick="quick('Where is my order?')">Where is my order?</button>
+          <button onclick="quick('I want a return')">I want a return</button>
+          <button onclick="quick('Refund status')">Refund status</button>
+          <button onclick="quick('Talk to an agent')">Talk to an agent</button>
+        </div>
+        <div class="compose"><input id="chatInput" placeholder="Type your message…"><button class="btn" onclick="sendChat()">Send</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow" style="background:var(--tint);color:var(--pri)">Help center</span><h2>Frequently asked questions</h2><p>Type to filter the questions instantly.</p></div>
+    <div class="faq"><input id="faqSearch" placeholder="Search FAQs…"><div id="faqList" style="margin-top:22px"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><b data-count="98" data-suffix="%">0%</b><span>Customer satisfaction</span></div>
+      <div class="stat reveal"><b data-count="24" data-suffix="h">0h</b><span>Ticket response time</span></div>
+      <div class="stat reveal"><b data-count="12000" data-suffix="+">0+</b><span>Customers supported</span></div>
+      <div class="stat reveal"><b data-count="14" data-suffix=" days">0 days</b><span>Free return window</span></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="wrap"><div class="cta reveal"><h2>Need help with an order?</h2><p>Track a delivery, request a return, or speak with our support team. We’re here to help.</p><div class="hero-actions" style="justify-content:center"><a class="btn" href="#orders">Track order</a><a class="btn ghost" href="#chat" style="color:#fff;border-color:rgba(255,255,255,.4)">Chat now</a></div></div></div></section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="logo" href="#home" style="color:#fff"><span>◆</span> HelpDock</a><p style="max-width:340px">A modern customer-service experience for order tracking, tickets, live chat, and self-service support.</p></div>
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#orders">Order tracking</a><a href="#support">Tickets</a><a href="#chat">Live chat</a></div>
+      <div><h4>Support</h4><a href="#faq">Help center</a><a href="#chat">Contact us</a><a href="#support">Raise a ticket</a><a href="#orders">Returns</a><a href="#" onclick="openAccount();return false">My account</a></div>
+      <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Privacy policy</a><a href="#">Terms</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 HelpDock. All rights reserved.</span><span>Made for better customer service.</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal"><div class="modal-card"><div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div><h3 id="modalTitle" style="margin:0 0 6px"></h3><p class="muted" id="modalSub" style="margin:0"></p></div><button class="icon-btn" onclick="closeModal()">✕</button></div><div id="modalBody" style="margin-top:18px"></div></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var ST=["Placed","Packed","Shipped","Delivered"],D=864e5,now=Date.now();
+var S=JSON.parse(localStorage.getItem("helpdock_site")||"null")||{theme:"light",orders:[
+{id:"HD-1003",items:[["Wireless earbuds",1,49],["Phone charger 65W",1,24]],total:78.84,stage:1,date:now-D},
+{id:"HD-1002",items:[["Laptop stand",1,35]],total:37.80,stage:2,date:now-3*D},
+{id:"HD-1001",items:[["Travel backpack",1,68]],total:73.44,stage:3,date:now-9*D}],tickets:[]};
+var FAQ=[["How do I track my order?","Open the Orders section, search for the order, and click its card to see the full delivery timeline."],["Can I cancel an order?","Yes, until it has shipped. Open the order and choose Cancel order."],["What is your return policy?","Returns are free within 14 days of delivery if the item is unused."],["When will I get my refund?","Refunds go back to your original payment method 5 to 7 business days after we receive the item."],["Which payment methods do you accept?","Credit and debit cards, UPI, and cash on delivery."],["How long does delivery take?","Standard delivery takes 3 to 5 business days. Orders over $50 ship free."],["My item arrived damaged. What now?","Raise a support ticket with a short description. We’ll arrange a replacement or refund."],["How do I reach a person?","Use live chat and choose Talk to an agent, or submit a support ticket."]];
+function save(){localStorage.setItem("helpdock_site",JSON.stringify(S))}
+function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function money(x){return "$"+x.toFixed(2)}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},2600)}
+function badge(o){return o.cancelled?["Cancelled","b-warn"]:o.returned?["Return requested","b-info"]:[ST[o.stage],o.stage===3?"b-ok":"b-info"]}
+function setTheme(t){S.theme=t;document.documentElement.dataset.theme=t;$("themeBtn").textContent=t==="dark"?"☀️":"🌙";save()}
+$("themeBtn").onclick=function(){setTheme(S.theme==="dark"?"light":"dark");toast(S.theme==="dark"?"Dark mode enabled":"Light mode enabled")};
+setTheme(S.theme);
+function renderOrders(){
+var q=$("orderSearch").value.toLowerCase(),f=$("orderFilter").value;
+var list=S.orders.filter(function(o){var text=(o.id+" "+o.items.map(function(i){return i[0]}).join(" ")).toLowerCase();var match=!q||text.includes(q);var state=o.cancelled?"cancelled":o.stage===3?"delivered":"active";return match&&(f==="all"||state===f)});
+$("orderCards").innerHTML=list.length?list.map(function(o){var b=badge(o);return '<div class="order-card" onclick="openOrder(\''+o.id+'\')"><div style="display:flex;justify-content:space-between;gap:10px"><div><h4>'+o.id+'</h4><p class="muted" style="margin:0">'+new Date(o.date).toLocaleDateString()+'</p></div><span class="badge '+b[1]+'">'+b[0]+'</span></div><div class="track">'+ST.map(function(x,i){return '<div class="'+(i<=o.stage?"on":"")+'">'+x+'</div>'}).join("")+'</div><p class="muted" style="margin:10px 0 14px">'+o.items.map(function(i){return i[0]+" × "+i[1]}).join(", ")+'</p><div style="display:flex;justify-content:space-between;align-items:center"><b>'+money(o.total)+'</b><span class="btn small ghost">View details</span></div></div>'}).join(""):'<p class="muted">No orders match your search.</p>';
+$("tOrder").innerHTML='<option value="">No specific order</option>'+S.orders.map(function(o){return '<option value="'+o.id+'">'+o.id+'</option>'}).join("");
+$("heroOrders").textContent=S.orders.length;$("heroTickets").textContent=S.tickets.filter(function(t){return t.status!=="Resolved"}).length;
+}
+$("orderSearch").oninput=renderOrders;$("orderFilter").onchange=renderOrders;
+function openOrder(id){
+var o=S.orders.find(function(x){return x.id===id});if(!o)return;
+$("modalTitle").textContent="Order "+o.id;$("modalSub").textContent="Placed on "+new Date(o.date).toLocaleDateString();
+$("modalBody").innerHTML=o.items.map(function(i){return '<div class="status-row"><div>'+esc(i[0])+' × '+i[1]+'</div><b>'+money(i[1]*i[2])+'</b></div>'}).join("")+'<div class="status-row"><div><b>Total</b></div><b>'+money(o.total)+'</b></div><div class="status-row"><div><b>Status</b></div><span class="badge '+badge(o)[1]+'">'+badge(o)[0]+'</span></div><div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">'+(o.stage<2&&!o.cancelled?'<button class="btn ghost" onclick="cancelOrder(\''+o.id+'\')">Cancel order</button>':'')+(o.stage===3&&!o.returned?'<button class="btn" onclick="returnOrder(\''+o.id+'\')">Request return</button>':'')+'</div>';
+$("modal").classList.add("open");
+}
+function closeModal(){$("modal").classList.remove("open")}
+$("modal").onclick=function(e){if(e.target===this)closeModal()};
+function cancelOrder(id){var o=S.orders.find(function(x){return x.id===id});o.cancelled=true;save();renderOrders();closeModal();toast("Order "+id+" cancelled")}
+function returnOrder(id){var o=S.orders.find(function(x){return x.id===id});o.returned=true;save();renderOrders();closeModal();toast("Return requested for "+id)}
+function renderTickets(){
+$("ticketList").innerHTML=S.tickets.length?'<h3 style="margin:0 0 14px">Your tickets</h3>'+S.tickets.map(function(t,i){return '<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><b>'+esc(t.subject)+'</b><br><span class="muted">'+t.id+' · '+esc(t.order||"General support")+'</span></div><span class="badge '+(t.status==="Resolved"?"b-ok":"b-info")+'">'+t.status+'</span></div><p style="margin:10px 0 12px">'+esc(t.message)+'</p>'+(t.status!=="Resolved"?'<button class="btn small" onclick="advanceTicket('+i+')">Check for update</button>':'')+'</div>'}).join(""):'<p class="muted">No tickets yet. Submit the form above and your request will appear here.</p>';
+}
+function advanceTicket(i){var t=S.tickets[i];t.status=t.status==="In progress"?"Waiting on customer":"Resolved";save();renderTickets();toast(t.id+" updated: "+t.status)}
+$("ticketForm").addEventListener("submit",function(e){e.preventDefault();var id="TK-"+(5000+S.tickets.length+1);S.tickets.unshift({id:id,subject:$("tSubject").value,order:$("tOrder").value,message:$("tMessage").value,status:"In progress"});save();this.reset();renderTickets();toast("Ticket "+id+" created")});
+var chat=[{who:"sys",text:"Welcome to HelpDock live support. How can we help today?"},{who:"agent",text:"Hi! I can help with orders, returns, refunds, or connect you with an agent."}];
+function renderChat(){$("thread").innerHTML=chat.map(function(m){return '<div class="msg '+(m.who==="me"?"me":m.who==="sys"?"sys":"")+'">'+(m.who==="sys"?"":"<small>"+(m.who==="me"?(S.signedIn&&S.account?first():"You"):"Maya · Support")+"</small>")+esc(m.text)+'</div>'}).join("");$("thread").scrollTop=$("thread").scrollHeight}
+function botReply(v){
+var t=v.toLowerCase();
+if(t.includes("refund"))return "Refunds are issued to the original payment method within 5–7 business days after the returned item is received.";
+if(t.includes("return"))return "You can request a free return within 14 days of delivery for unused items.";
+if(t.includes("delivery")||t.includes("track")||t.includes("order"))return "Standard delivery takes 3–5 business days. Open the Orders section to view a live tracking timeline.";
+if(t.includes("agent")||t.includes("human"))return "Connecting you with an available agent. Please stay in this chat.";
+if(t.includes("cancel"))return "Orders can be cancelled before they ship. Open the order in the Orders section and select Cancel order.";
+return "Thanks for your message. A support specialist will reply shortly. For instant answers, try one of the quick-reply buttons.";
+}
+function push(v){chat.push({who:"me",text:v});renderChat();$("thread").insertAdjacentHTML("beforeend",'<div class="msg sys" id="typing"><span class="typing"><i></i><i></i><i></i></span> Maya is typing…</div>');$("thread").scrollTop=$("thread").scrollHeight;setTimeout(function(){var x=$("typing");if(x)x.remove();chat.push({who:"agent",text:botReply(v)});renderChat()},900)}
+function sendChat(){var v=$("chatInput").value.trim();if(!v)return;$("chatInput").value="";push(v)}
+function quick(v){push(v)}
+$("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendChat()});
+function renderFaq(){var q=$("faqSearch").value.toLowerCase();var list=FAQ.filter(function(f){return !q||(f[0]+" "+f[1]).toLowerCase().includes(q)});$("faqList").innerHTML=list.length?list.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'}).join(""):'<p class="muted">No matching questions. Try another keyword.</p>'}
+$("faqSearch").oninput=renderFaq;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");if(e.target.querySelector("[data-count]"))count(e.target)}})},{threshold:.2});
+document.querySelectorAll(".reveal").forEach(function(e){io.observe(e)});
+function count(box){box.querySelectorAll("[data-count]").forEach(function(el){var target=+el.dataset.count,suffix=el.dataset.suffix||"",start=performance.now();function step(t){var p=Math.min((t-start)/1200,1);el.textContent=Math.floor(target*(1-Math.pow(1-p,3))).toLocaleString()+suffix;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
+/* ---------- My account ---------- */
+function hx(pw,salt){var s=salt+pw;if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(h){return Array.from(new Uint8Array(h)).map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")});var n=5381;for(var i=0;i<s.length;i++)n=((n<<5)+n+s.charCodeAt(i))|0;return Promise.resolve("f"+n)}
+function first(){return S.account?S.account.name.split(" ")[0]:""}
+function emsg(t){var e=$("aErr");if(e)e.textContent=t}
+function navAcct(){var on=S.signedIn&&S.account;$("acctBtn").innerHTML=(on?'<span class="av">'+esc(S.account.name.charAt(0).toUpperCase())+'</span>':'<span aria-hidden="true">👤</span>')+'<span class="acct-label">My account</span>'}
+function openAccount(tab){$("modalTitle").textContent="My account";if(S.signedIn&&S.account)acctView(tab||"overview");else authView(S.account?"in":"up");$("modal").classList.add("open")}
+function authView(m){
+$("modalSub").textContent=m==="in"?"Sign in to manage your profile, addresses and preferences.":"Create an account to save your details on this device.";
+$("modalBody").innerHTML=(m==="up"?'<label for="aName">Full name</label><input id="aName" autocomplete="name">':'')+'<label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" value="'+(m==="in"&&S.account?esc(S.account.email):"")+'"><label for="aPw">Password</label><input id="aPw" type="password" autocomplete="'+(m==="in"?"current":"new")+'-password" placeholder="'+(m==="up"?"At least 8 characters":"")+'">'+(m==="up"?'<label for="aPw2">Confirm password</label><input id="aPw2" type="password" autocomplete="new-password">':'')+'<p class="err" id="aErr" role="alert"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="'+(m==="in"?"signIn()":"signUp()")+'">'+(m==="in"?"Sign in":"Create account")+'</button><button class="btn ghost" onclick="authView(\''+(m==="in"?"up":"in")+'\')">'+(m==="in"?"Create a new account":"I already have an account")+'</button></div>';
+var f=$(m==="up"?"aName":S.account?"aPw":"aEmail");if(f)f.focus()}
+function signIn(){var e=$("aEmail").value.trim().toLowerCase(),p=$("aPw").value,a=S.account;
+if(!e||!p)return emsg("Enter your email and password.");
+if(!a||a.email!==e)return emsg("No account found for that email. Try creating one.");
+hx(p,a.salt).then(function(h){if(h!==a.hash)return emsg("Incorrect password.");S.signedIn=true;save();navAcct();renderChat();acctView("overview");toast("Welcome back, "+first())})}
+function signUp(){var n=$("aName").value.trim(),e=$("aEmail").value.trim().toLowerCase(),p=$("aPw").value;
+if(n.length<2)return emsg("Please enter your full name.");
+if(!/^\S+@\S+\.\S+$/.test(e))return emsg("Enter a valid email address.");
+if(p.length<8)return emsg("Password must be at least 8 characters.");
+if(p!==$("aPw2").value)return emsg("Passwords do not match.");
+if(S.account&&!confirm("An account already exists on this device. Replace it?"))return;
+var salt=Math.random().toString(36).slice(2);
+hx(p,salt).then(function(h){S.account={name:n,email:e,phone:"",salt:salt,hash:h,addresses:[],prefs:{updates:true,sms:false,news:false},created:Date.now()};S.signedIn=true;save();navAcct();renderChat();acctView("overview");toast("Account created. Welcome, "+first()+"!")})}
+function signOut(){S.signedIn=false;save();navAcct();renderChat();closeModal();toast("Signed out")}
+var TABS=[["overview","Overview"],["profile","Profile"],["addresses","Addresses"],["security","Security"],["prefs","Preferences"]];
+function acctView(t){var a=S.account;$("modalTitle").textContent="My account";$("modalSub").textContent=a.email;
+var h='<div class="tabs" role="tablist">'+TABS.map(function(x){return '<button role="tab" class="'+(x[0]===t?"on":"")+'" onclick="acctView(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")+'</div>';
+if(t==="overview"){var open=S.tickets.filter(function(k){return k.status!=="Resolved"}).length;
+h+='<div style="display:flex;align-items:center;gap:14px;margin:18px 0 8px"><span class="av big">'+esc(a.name.charAt(0).toUpperCase())+'</span><div><b style="font-size:19px">'+esc(a.name)+'</b><br><span class="muted">Member since '+new Date(a.created).toLocaleDateString()+'</span></div></div><div class="status-row"><div>Orders</div><b>'+S.orders.length+'</b></div><div class="status-row"><div>Open tickets</div><b>'+open+'</b></div><div class="status-row"><div>Saved addresses</div><b>'+a.addresses.length+'</b></div><div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn small" href="#orders" onclick="closeModal()">View orders</a><a class="btn small ghost" href="#support" onclick="closeModal()">My tickets</a><button class="btn small ghost" onclick="signOut()">Sign out</button></div>'}
+else if(t==="profile"){h+='<label for="pName">Full name</label><input id="pName" autocomplete="name" value="'+esc(a.name)+'"><label for="pEmail">Email</label><input id="pEmail" type="email" autocomplete="email" value="'+esc(a.email)+'"><label for="pPhone">Phone (optional)</label><input id="pPhone" type="tel" autocomplete="tel" value="'+esc(a.phone)+'"><p class="err" id="aErr" role="alert"></p><button class="btn" onclick="saveProfile()">Save changes</button>'}
+else if(t==="addresses"){h+=(a.addresses.length?a.addresses.map(function(d,i){return '<div class="status-row" style="gap:10px;flex-wrap:wrap"><div><b>'+esc(d.label)+'</b> '+(d.def?'<span class="badge b-ok">Default</span>':'')+'<br><span class="muted">'+esc(d.line+", "+d.city+" "+d.zip)+'</span></div><div style="display:flex;gap:6px">'+(d.def?'':'<button class="btn small ghost" onclick="defAddr('+i+')">Make default</button>')+'<button class="btn small ghost" onclick="delAddr('+i+')">Remove</button></div></div>'}).join(""):'<p class="muted" style="margin:16px 0 0">No saved addresses yet.</p>')+(a.addresses.length<5?'<h4 style="margin:22px 0 0">Add an address</h4><div class="grid2"><div><label for="dLabel">Label</label><input id="dLabel" placeholder="Home, Work…"></div><div><label for="dZip">Postal code</label><input id="dZip" autocomplete="postal-code"></div><div><label for="dLine">Street address</label><input id="dLine" autocomplete="street-address"></div><div><label for="dCity">City</label><input id="dCity" autocomplete="address-level2"></div></div><p class="err" id="aErr" role="alert"></p><button class="btn" onclick="addAddr()">Save address</button>':'<p class="muted" style="margin-top:16px">You have reached the limit of 5 addresses. Remove one to add another.</p>')}
+else if(t==="security"){h+='<label for="sOld">Current password</label><input id="sOld" type="password" autocomplete="current-password"><label for="sNew">New password</label><input id="sNew" type="password" autocomplete="new-password" placeholder="At least 8 characters"><label for="sNew2">Confirm new password</label><input id="sNew2" type="password" autocomplete="new-password"><p class="err" id="aErr" role="alert"></p><button class="btn" onclick="changePw()">Update password</button><div class="danger"><b>Delete account</b><p class="muted" style="margin:4px 0 12px">Removes your profile, addresses and preferences from this device. Orders and tickets are kept.</p><button class="btn bad small" onclick="deleteAcct()">Delete my account</button></div>'}
+else{h+=[["updates","Order and ticket updates by email"],["sms","Delivery alerts by SMS"],["news","Product news and offers"]].map(function(p){return '<label style="display:flex;gap:10px;align-items:center;margin:14px 0 0"><input type="checkbox" style="width:auto" '+(a.prefs[p[0]]?"checked":"")+' onchange="setPref(\''+p[0]+'\',this.checked)">'+p[1]+'</label>'}).join("")+'<label for="pTheme">Appearance</label><select id="pTheme" onchange="setTheme(this.value);toast(\'Appearance updated\')"><option value="light"'+(S.theme==="light"?" selected":"")+'>Light</option><option value="dark"'+(S.theme==="dark"?" selected":"")+'>Dark</option></select>'}
+$("modalBody").innerHTML=h;var f=$("modalBody").querySelector("input:not([type=checkbox])");if(f&&t!=="prefs")f.focus()}
+function saveProfile(){var a=S.account,n=$("pName").value.trim(),e=$("pEmail").value.trim().toLowerCase();
+if(n.length<2)return emsg("Please enter your full name.");
+if(!/^\S+@\S+\.\S+$/.test(e))return emsg("Enter a valid email address.");
+a.name=n;a.email=e;a.phone=$("pPhone").value.trim();save();navAcct();renderChat();$("modalSub").textContent=e;toast("Profile saved")}
+function setPref(k,v){S.account.prefs[k]=v;save();toast("Preference saved")}
+function addAddr(){var a=S.account,d={label:$("dLabel").value.trim()||"Home",line:$("dLine").value.trim(),city:$("dCity").value.trim(),zip:$("dZip").value.trim(),def:!a.addresses.length};
+if(!d.line||!d.city||!d.zip)return emsg("Please fill in street address, city and postal code.");
+a.addresses.push(d);save();acctView("addresses");toast("Address saved")}
+function defAddr(i){S.account.addresses.forEach(function(d,j){d.def=i===j});save();acctView("addresses");toast("Default address updated")}
+function delAddr(i){var l=S.account.addresses,was=l[i].def;l.splice(i,1);if(was&&l.length)l[0].def=true;save();acctView("addresses");toast("Address removed")}
+function changePw(){var a=S.account,o=$("sOld").value,n=$("sNew").value;
+if(!o)return emsg("Enter your current password.");
+if(n.length<8)return emsg("New password must be at least 8 characters.");
+if(n!==$("sNew2").value)return emsg("New passwords do not match.");
+hx(o,a.salt).then(function(h){if(h!==a.hash)return emsg("Current password is incorrect.");var salt=Math.random().toString(36).slice(2);return hx(n,salt).then(function(h2){a.salt=salt;a.hash=h2;save();acctView("security");toast("Password updated")})})}
+function deleteAcct(){if(!confirm("Delete your account permanently? This cannot be undone."))return;S.account=null;S.signedIn=false;save();navAcct();renderChat();closeModal();toast("Account deleted")}
+$("acctBtn").onclick=function(){openAccount()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+$("modalBody").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.type!=="checkbox"){var b=$("modalBody").querySelector(".btn:not(.ghost):not(.bad)");if(b&&!b.closest(".status-row"))b.click()}});
+navAcct();
+renderOrders();renderTickets();renderChat();renderFaq();
+</script>
+</body>
+</html>
